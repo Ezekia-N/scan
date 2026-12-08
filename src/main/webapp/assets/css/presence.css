@@ -1,0 +1,281 @@
+:root {
+    color-scheme: light;
+    --rouge: #d92332;
+    --fond: #f5f6f8;
+    --surface: #ffffff;
+    --surface-accent: #fff0f1;
+    --texte: #191c24;
+    --texte-secondaire: #626875;
+    --bordure: #e2e5eb;
+}
+
+body.mode-nuit {
+    color-scheme: dark;
+    --rouge: #ff6673;
+    --fond: #101217;
+    --surface: #191d25;
+    --surface-accent: #33212a;
+    --texte: #f3f4f7;
+    --texte-secondaire: #a8afbd;
+    --bordure: #303642;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px clamp(20px, 2.5vw, 40px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.logo {
+    color: var(--rouge);
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.lien-examqr {
+    margin-left: auto;
+    color: var(--texte);
+    font-weight: 600;
+    text-underline-offset: 4px;
+}
+
+button {
+    padding: 10px 16px;
+    border: 1px solid var(--rouge);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--texte);
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.94);
+}
+
+#theme-bouton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-color: var(--bordure);
+    border-radius: 12px;
+}
+
+#theme-bouton svg {
+    width: 22px;
+    height: 22px;
+}
+
+#theme-bouton .icone-soleil,
+body.mode-nuit #theme-bouton .icone-lune {
+    display: none;
+}
+
+body.mode-nuit #theme-bouton .icone-soleil {
+    display: block;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--texte);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 28px clamp(20px, 2.5vw, 40px);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 2.4vw, 36px);
+    line-height: 1.2;
+}
+
+.introduction,
+.message {
+    color: var(--texte-secondaire);
+}
+
+.introduction {
+    margin: 0 0 24px;
+}
+
+.contenu {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.camera,
+.informations {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 4px 20px rgb(0 0 0 / 3%);
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.apercu {
+    position: relative;
+    display: grid;
+    flex: 1;
+    place-items: center;
+    width: 100%;
+    min-height: 280px;
+    overflow: hidden;
+    border: 1px solid #2b303a;
+    border-radius: 12px;
+    background: #0c0f14;
+    color: #a8afbd;
+}
+
+.apercu video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#camera-attente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+}
+
+#camera-attente svg {
+    width: 56px;
+    height: 56px;
+    opacity: 0.6;
+}
+
+.bouton-principal {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    background: var(--rouge);
+    color: var(--surface);
+    font-weight: bold;
+}
+
+.message {
+    margin: 12px 0 0;
+    font-size: 14px;
+}
+
+dl {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 0;
+}
+
+dl > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+dl > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+dt {
+    color: var(--texte-secondaire);
+    font-size: 14px;
+}
+
+dd {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#presence-statut {
+    align-self: flex-start;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-accent);
+    color: var(--rouge);
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+    main {
+        padding: 24px 20px;
+    }
+
+    .contenu {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .camera,
+    .informations {
+        padding: 20px;
+    }
+
+    .apercu {
+        flex: auto;
+        aspect-ratio: 4 / 3;
+        min-height: 220px;
+    }
+}
